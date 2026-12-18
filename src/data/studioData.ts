@@ -307,7 +307,7 @@ export const PRICING_TRACKS: PricingTrack[] = [
     badge: "BASE PACKAGE",
     title: "Foundation Launch",
     pricePrefix: "Starting at",
-    price: "₹9,999",
+    price: "₹8,999",
     priceNote:
       "50% kickoff deposit · Domain & paid third-party tools billed at actuals",
     timeline: "1–3 Weeks",
