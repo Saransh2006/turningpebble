@@ -78,7 +78,7 @@ export default function VelocityMarqueeAndTeaser() {
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-20 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F2EDE4]">
-            Want to see the specialists behind TurningPebble?
+            Meet the builders behind TurningPebble
           </p>
 
           <Link

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CREW_ROSTER } from "@/data/studioData";
 import { DrawHairline, Magnetic, MaskedReveal } from "@/components/MotionKit";
@@ -29,22 +29,24 @@ const PHASES = [
 ];
 
 export default function CrewPage() {
-  const [hoveredMember, setHoveredMember] = useState<number | null>(null);
+  const [activeId, setActiveId] = useState<string>(CREW_ROSTER[0].id);
+  const activeMember =
+    CREW_ROSTER.find((member) => member.id === activeId) ?? CREW_ROSTER[0];
 
   return (
-    <main className="bg-[#121211] pt-16 pb-12 md:pt-32 md:pb-28 text-[#F2EDE4]">
+    <main className="bg-[#121211] pb-12 md:pb-24 text-[#F2EDE4]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Hero */}
-        <div className="pb-8 md:pb-14">
+        <section className="pt-8 pb-8 md:pt-12 md:pb-10">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#8F8A82]">
-            01 / THE CREW &amp; ETHOS
+            THE CREW &amp; ETHOS
           </span>
 
           <div className="mt-4 grid grid-cols-1 lg:grid-cols-12 items-end gap-8">
             <div className="lg:col-span-8">
               <MaskedReveal immediate>
                 <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold leading-[0.92] tracking-[-0.04em] text-[#F2EDE4]">
-                  Dedicated specialists.{" "}
+                  Real builders.{" "}
                   <span className="font-serif-accent italic font-normal text-[#E8451E]">
                     Zero
                   </span>{" "}
@@ -59,96 +61,106 @@ export default function CrewPage() {
               specialists designing and engineering your product.
             </p>
           </div>
-        </div>
+        </section>
 
         <DrawHairline className="bg-[#F2EDE4]/12" />
 
-        {/* Interactive Editorial Crew Roster */}
-        <section>
-          {CREW_ROSTER.map((member, idx) => {
-            const active = hoveredMember === idx;
-            return (
-              <div
-                key={member.name}
-                onMouseEnter={() => setHoveredMember(idx)}
-                onMouseLeave={() => setHoveredMember(null)}
-                onClick={() =>
-                  setHoveredMember((prev) => (prev === idx ? null : idx))
-                }
-                className="relative overflow-hidden py-6 md:py-12 px-2 sm:px-6 cursor-pointer"
-              >
-                {/* Smooth Color Reveal Sweep */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    backgroundColor: member.accentHex,
-                    transform: active ? "scaleY(1)" : "scaleY(0)",
-                  }}
-                  className="pointer-events-none absolute inset-0 origin-bottom transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                />
+        {/* Interactive Collective Stage */}
+        <section className="pt-8 md:pt-10 pb-0 mb-0">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F2EDE4]/45">
+            Select or hover a builder
+          </p>
 
-                <div
-                  style={{
-                    color: active ? member.textOnAccent : "#F2EDE4",
-                  }}
-                  className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 transition-colors duration-200"
+          {/* Equal-Weight Name Cluster */}
+          <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-4 md:gap-x-10 md:gap-y-5">
+            {CREW_ROSTER.map((member) => {
+              const isActive = member.id === activeMember.id;
+              return (
+                <button
+                  key={member.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onMouseEnter={() => setActiveId(member.id)}
+                  onFocus={() => setActiveId(member.id)}
+                  onClick={() => setActiveId(member.id)}
+                  className={`font-display text-2xl sm:text-3xl md:text-5xl font-semibold tracking-tight py-1.5 relative transition-colors cursor-pointer ${
+                    isActive
+                      ? "text-[#F2EDE4]"
+                      : "text-[#F2EDE4]/30 hover:text-[#F2EDE4]/75"
+                  }`}
                 >
-                  <div className="lg:col-span-5 flex items-center gap-5">
+                  <span>{member.name}</span>
+                  {isActive && (
                     <motion.span
-                      animate={
-                        active
-                          ? { scale: 1.15, rotate: -8 }
-                          : { scale: 1, rotate: 0 }
-                      }
-                      transition={{ type: "spring", stiffness: 320, damping: 18 }}
-                      style={{
-                        backgroundColor: active
-                          ? member.textOnAccent === "#121211"
-                            ? "rgba(18, 18, 17, 0.14)"
-                            : "rgba(242, 237, 228, 0.18)"
-                          : member.accentHex,
-                        color: member.textOnAccent,
-                      }}
-                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold"
-                    >
-                      {member.number}
-                    </motion.span>
+                      layoutId="crewActiveBar"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E8451E]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-                    <div>
-                      <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.05]">
-                        {member.name}
-                      </h2>
-                      <p className="mt-2 font-mono text-xs uppercase tracking-[0.06em] opacity-80">
-                        {member.role}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-3">
-                    <span className="inline-block rounded-full border border-current/25 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.06em]">
-                      {member.specialty}
-                    </span>
-                  </div>
-
-                  <p className="lg:col-span-4 text-sm sm:text-base leading-relaxed opacity-90">
-                    {member.bio}
+          {/* Editorial Detail Stage */}
+          <div className="mt-8 md:mt-10 border-y border-[#F2EDE4]/15 py-8 md:py-12 min-h-[250px] md:min-h-[210px] flex items-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeMember.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 w-full items-start md:items-center"
+              >
+                <div className="md:col-span-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E8451E]">
+                    {activeMember.focus}
+                  </p>
+                  <h2 className="font-display text-2xl md:text-3xl font-semibold mt-2 text-[#F2EDE4]">
+                    {activeMember.name}
+                  </h2>
+                  <p className="text-sm md:text-base text-[#F2EDE4]/70 mt-1">
+                    {activeMember.role}
                   </p>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0">
-                  <DrawHairline className="bg-[#F2EDE4]/12" />
+                <div className="md:col-span-7">
+                  <p className="text-base md:text-lg text-[#F2EDE4]/85 leading-relaxed max-w-xl">
+                    {activeMember.bio}
+                  </p>
+
+                  {activeMember.linkedin && (
+                    <a
+                      href={activeMember.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${activeMember.name} on LinkedIn`}
+                      className="inline-flex items-center gap-2 mt-5 px-4 py-2 rounded-full border border-[#F2EDE4]/20 font-mono text-xs uppercase tracking-[0.14em] text-[#F2EDE4]/85 hover:border-[#E8451E] hover:text-[#F2EDE4] transition-colors"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="h-3.5 w-3.5 shrink-0"
+                      >
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                      </svg>
+                      <span>LinkedIn ↗</span>
+                    </a>
+                  )}
                 </div>
-              </div>
-            );
-          })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </section>
 
         {/* How We Work — Interactive Horizontal Phase Rail */}
-        <section className="mt-14 md:mt-32">
+        <section className="pt-10 pb-14 md:pt-14 md:pb-24">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 md:gap-8 pb-6 md:pb-10">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#E8451E]">
-                02 / HOW WE WORK
+                HOW WE WORK
               </span>
               <MaskedReveal>
                 <h2 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] leading-[0.96] text-[#F2EDE4]">
@@ -190,7 +202,7 @@ export default function CrewPage() {
                   key={phase.number}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
+                  viewport={{ once: true, amount: "some" }}
                   transition={{
                     duration: 0.5,
                     delay: idx * 0.1,
@@ -200,11 +212,8 @@ export default function CrewPage() {
                 >
                   <div className="flex items-center gap-3">
                     <span className="h-2 w-2 rounded-full bg-[#E8451E]" />
-                    <span className="font-mono text-xs font-bold text-[#8F8A82]">
-                      {phase.number}
-                    </span>
                   </div>
-                  <h3 className="mt-5 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#F2EDE4]">
+                  <h3 className="mt-4 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-[#F2EDE4]">
                     {phase.title}
                   </h3>
                   <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#8F8A82]">

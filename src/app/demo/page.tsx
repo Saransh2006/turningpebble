@@ -8,7 +8,7 @@ import { DrawHairline, Magnetic, MaskedReveal } from "@/components/MotionKit";
 
 export default function DemoPage() {
   return (
-    <main className="bg-[#121211] pt-16 pb-12 md:pt-32 md:pb-28 text-[#F2EDE4]">
+    <main className="bg-[#121211] pt-8 pb-12 md:pt-12 md:pb-28 text-[#F2EDE4]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Header */}
         <div className="pb-8 md:pb-12">

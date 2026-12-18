@@ -235,59 +235,53 @@ export const CAPABILITIES_DATA: Record<CaseCategory, CapabilityRow[]> = {
 };
 
 export interface CrewMember {
+  id: string;
   name: string;
   role: string;
-  specialty: string;
+  focus: string;
   bio: string;
-  accentHex: string;
-  textOnAccent: string;
-  number: string;
+  linkedin?: string;
 }
 
 export const CREW_ROSTER: CrewMember[] = [
   {
-    number: "01",
-    name: "Creative Directors",
-    role: "STRATEGY & DIRECTION",
-    specialty: "POSITIONING & PRODUCT ROADMAPS",
-    bio: "Turns business goals into sharp digital roadmaps and ensures every build actually sells.",
-    accentHex: "#E8451E",
-    textOnAccent: "#F2EDE4",
+    id: "aawesh",
+    name: "Aawesh",
+    role: "Full-Stack Developer",
+    focus: "ADMIN SYSTEMS & BACKEND",
+    bio: "Powers custom business portals, zero-code owner dashboards, and reliable backend infrastructure.",
+    linkedin: "https://www.linkedin.com/in/aawesh31371/",
   },
   {
-    number: "02",
-    name: "Brand & UI Designers",
-    role: "VISUAL CRAFT & PACKAGING",
-    specialty: "IDENTITY, PACKAGING & FIGMA UI",
-    bio: "Crafts unmistakable brand identities, shelf-ready packaging, and interfaces people remember.",
-    accentHex: "#F2EDE4",
-    textOnAccent: "#121211",
+    id: "aayush",
+    name: "Aayush",
+    role: "Full-Stack Developer",
+    focus: "FRONTEND & PERFORMANCE",
+    bio: "Engineers fast, responsive storefronts and rock-solid frontend architectures built to scale.",
+    linkedin: "https://www.linkedin.com/in/aayush-singh43/",
   },
   {
-    number: "03",
-    name: "Frontend & Motion Developers",
-    role: "INTERFACE ENGINEERING",
-    specialty: "60FPS MOTION & PERFORMANCE",
-    bio: "Engineers blazing-fast storefronts and fluid, mobile-first interactions that load instantly.",
-    accentHex: "#2B4EFF",
-    textOnAccent: "#F2EDE4",
+    id: "abhijeet",
+    name: "Abhijeet",
+    role: "Full-Stack Developer",
+    focus: "SYSTEMS & INTEGRATIONS",
+    bio: "Builds seamless integrations, scalable features, and production-ready workflows end to end.",
+    linkedin: "https://www.linkedin.com/in/abhijeet-creat",
   },
   {
-    number: "04",
-    name: "Backend & Systems Developers",
-    role: "DASHBOARDS & INFRASTRUCTURE",
-    specialty: "ZERO-CODE ADMIN & PORTALS",
-    bio: "Powers custom business portals, live tracking engines, and zero-code dashboards you own.",
-    accentHex: "#10B981",
-    textOnAccent: "#121211",
+    id: "saransh",
+    name: "Saransh",
+    role: "Director & Full-Stack Developer",
+    focus: "STRATEGY & ARCHITECTURE",
+    bio: "Turns business goals into sharp roadmaps and engineers high-converting web systems end to end.",
+    linkedin: "https://www.linkedin.com/in/saranshmangal10/",
   },
   {
-    number: "05",
-    name: "Media & Launch Specialists",
-    role: "VISUALS, QA & DEPLOYMENT",
-    specialty: "CREATIVE ASSETS & HANDOVER",
-    bio: "Handles launch visuals, cross-device testing, and smooth 1-hour client handovers.",
-    accentHex: "#D4A359",
-    textOnAccent: "#121211",
+    id: "yashaswi",
+    name: "Yashaswi",
+    role: "Brand & Graphic Designer",
+    focus: "IDENTITY & PACKAGING",
+    bio: "Crafts unmistakable brand identities, shelf-ready packaging, and visual systems people remember.",
+    linkedin: "https://www.linkedin.com/in/yashaswi-swami-150033371/",
   },
 ];

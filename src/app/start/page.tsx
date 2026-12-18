@@ -120,7 +120,7 @@ export default function StartProjectPage() {
   const progressPct = step === 1 ? "33.33%" : step === 2 ? "66.66%" : "100%";
 
   return (
-    <main className="min-h-0 lg:min-h-[calc(100vh-72px)] bg-[#121211] pt-16 pb-12 md:pt-32 md:pb-28 text-[#F2EDE4]">
+    <main className="min-h-0 lg:min-h-[calc(100vh-72px)] bg-[#121211] pt-8 pb-12 md:pt-12 md:pb-28 text-[#F2EDE4]">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         {/* Clean Step Progress Bar */}
         <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#1C1B19]">
