@@ -290,6 +290,7 @@ export interface PricingTrack {
   id: string;
   badge: string;
   title: string;
+  pricePrefix?: string;
   price: string;
   priceNote: string;
   timeline: string;
@@ -305,18 +306,19 @@ export const PRICING_TRACKS: PricingTrack[] = [
     id: "foundation",
     badge: "BASE PACKAGE",
     title: "Foundation Launch",
-    // Replace with your exact starting INR price
+    pricePrefix: "Starting at",
     price: "₹9,999",
-    priceNote: "Starting base price · 50% deposit to kick off",
-    timeline: "2–3 Weeks",
+    priceNote:
+      "50% kickoff deposit · Domain & paid third-party tools billed at actuals",
+    timeline: "1–3 Weeks",
     bestFor:
-      "Growing businesses and brands that need a fast, custom-built web presence without agency bloat.",
+      "Local businesses, founders, and growing brands that need a fast, custom-built web presence without agency bloat.",
     deliverables: [
-      "Custom responsive website (design + production build)",
-      "Mobile-first performance & core SEO setup",
-      "WhatsApp & direct lead capture integration",
-      "Custom domain, SSL & edge deployment",
-      "Full source code ownership + 1-hour handover walkthrough",
+      "Custom responsive website (up to 5 focused sections or pages)",
+      "Mobile-first speed optimization & core on-page SEO",
+      "WhatsApp & direct email lead capture integration",
+      "Custom domain connection, SSL & edge deployment",
+      "100% source code ownership + clean launch handover",
     ],
     ctaLabel: "Start with Base Package ↗",
     href: "/start",
@@ -327,15 +329,16 @@ export const PRICING_TRACKS: PricingTrack[] = [
     badge: "TAILORED TO REQUIREMENTS",
     title: "Custom-Scoped System",
     price: "Custom Scoped",
-    priceNote: "Quoted transparently after a short scope call",
+    priceNote:
+      "Quoted transparently after a short scope call · Milestone billing",
     timeline: "3–8 Weeks",
     bestFor:
-      "Businesses needing custom workflows, owner dashboards, e-commerce, or full brand & packaging identity.",
+      "Businesses needing live databases, custom owner dashboards, e-commerce catalogs, or full brand & packaging identity.",
     deliverables: [
       "Everything in Foundation Launch",
-      "Custom mobile-friendly admin dashboard & database",
-      "E-commerce, repair/order tracking, or API integrations",
-      "Brand identity, print packaging & launch visuals",
+      "Custom mobile-friendly admin dashboard & backend database",
+      "E-commerce stores, booking/repair tracking & API integrations",
+      "Brand identity, print packaging & launch media assets",
       "Low-risk Phase 1 Pilot option before full build commitment",
     ],
     ctaLabel: "Scope a Custom Build ↗",
@@ -377,7 +380,7 @@ export const STUDIO_FAQS: StudioFaq[] = [
   {
     question: "How does your pricing and payment schedule work?",
     answer:
-      "Base package starts at a fixed floor; custom systems are scoped transparently upfront. Projects run on a 50% kickoff deposit and milestone handover—zero hidden retainers.",
+      "Foundation Launch starts at ₹9,999 for static web builds, while custom systems with databases, dashboards, or packaging are quoted transparently upfront. Projects run on a 50% kickoff deposit and milestone handover—zero hidden retainers, with domain renewals or third-party subscriptions billed directly at actuals.",
   },
   {
     question: "What is the Low-Risk Phase 1 Pilot?",
@@ -392,7 +395,7 @@ export const STUDIO_FAQS: StudioFaq[] = [
   {
     question: "How long does a typical project take?",
     answer:
-      "Foundation launches ship in 2–3 weeks; custom dashboards, catalogs, and multi-system builds take 3–8 weeks depending on scope.",
+      "Foundation Launch sites typically ship in 1–3 weeks (covering discovery, custom design, build, and launch QA), while custom dashboards, catalogs, and multi-system builds take 3–8 weeks depending on scope.",
   },
   {
     question:

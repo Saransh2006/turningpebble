@@ -79,10 +79,15 @@ export default function PricingPage() {
                   </h2>
 
                   <div className="mt-4">
-                    <p className="font-display text-4xl sm:text-5xl font-extrabold tracking-[-0.04em] text-[#F2EDE4]">
+                    {track.pricePrefix && (
+                      <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F2EDE4]/65">
+                        {track.pricePrefix}
+                      </p>
+                    )}
+                    <p className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.02] tracking-[-0.04em] text-[#F2EDE4]">
                       {track.price}
                     </p>
-                    <p className="mt-2 font-mono text-xs text-[#8F8A82]">
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#F2EDE4]/55">
                       {track.priceNote}
                     </p>
                   </div>
