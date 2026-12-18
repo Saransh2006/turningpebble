@@ -11,6 +11,7 @@ import { Magnetic } from "./MotionKit";
 const NAV_ITEMS = [
   { label: "Work", href: "/work" },
   { label: "Crew", href: "/crew" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Live Demo", href: "/demo" },
 ];
 

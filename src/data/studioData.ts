@@ -285,3 +285,124 @@ export const CREW_ROSTER: CrewMember[] = [
     linkedin: "https://www.linkedin.com/in/yashaswi-swami-150033371/",
   },
 ];
+
+export interface PricingTrack {
+  id: string;
+  badge: string;
+  title: string;
+  price: string;
+  priceNote: string;
+  timeline: string;
+  bestFor: string;
+  deliverables: string[];
+  ctaLabel: string;
+  href: string;
+  featured: boolean;
+}
+
+export const PRICING_TRACKS: PricingTrack[] = [
+  {
+    id: "foundation",
+    badge: "BASE PACKAGE",
+    title: "Foundation Launch",
+    // Replace with your exact starting INR price
+    price: "₹9,999",
+    priceNote: "Starting base price · 50% deposit to kick off",
+    timeline: "2–3 Weeks",
+    bestFor:
+      "Growing businesses and brands that need a fast, custom-built web presence without agency bloat.",
+    deliverables: [
+      "Custom responsive website (design + production build)",
+      "Mobile-first performance & core SEO setup",
+      "WhatsApp & direct lead capture integration",
+      "Custom domain, SSL & edge deployment",
+      "Full source code ownership + 1-hour handover walkthrough",
+    ],
+    ctaLabel: "Start with Base Package ↗",
+    href: "/start",
+    featured: false,
+  },
+  {
+    id: "custom",
+    badge: "TAILORED TO REQUIREMENTS",
+    title: "Custom-Scoped System",
+    price: "Custom Scoped",
+    priceNote: "Quoted transparently after a short scope call",
+    timeline: "3–8 Weeks",
+    bestFor:
+      "Businesses needing custom workflows, owner dashboards, e-commerce, or full brand & packaging identity.",
+    deliverables: [
+      "Everything in Foundation Launch",
+      "Custom mobile-friendly admin dashboard & database",
+      "E-commerce, repair/order tracking, or API integrations",
+      "Brand identity, print packaging & launch visuals",
+      "Low-risk Phase 1 Pilot option before full build commitment",
+    ],
+    ctaLabel: "Scope a Custom Build ↗",
+    href: "/start",
+    featured: true,
+  },
+];
+
+export interface ScopeDriver {
+  title: string;
+  detail: string;
+}
+
+export const SCOPE_DRIVERS: ScopeDriver[] = [
+  {
+    title: "Functional Complexity",
+    detail: "Static storefront vs. live admin portals & databases",
+  },
+  {
+    title: "Brand & Print Assets",
+    detail: "Web-only vs. logo identity, packaging & launch media",
+  },
+  {
+    title: "Integrations",
+    detail: "WhatsApp flows, payment gateways, custom APIs",
+  },
+  {
+    title: "Turnaround Speed",
+    detail: "Standard sprint vs. priority launch schedule",
+  },
+];
+
+export interface StudioFaq {
+  question: string;
+  answer: string;
+}
+
+export const STUDIO_FAQS: StudioFaq[] = [
+  {
+    question: "How does your pricing and payment schedule work?",
+    answer:
+      "Base package starts at a fixed floor; custom systems are scoped transparently upfront. Projects run on a 50% kickoff deposit and milestone handover—zero hidden retainers.",
+  },
+  {
+    question: "What is the Low-Risk Phase 1 Pilot?",
+    answer:
+      "For larger builds, we start with a focused Phase 1 sprint so you can verify our design quality, speed, and engineering before committing to the full system.",
+  },
+  {
+    question: "Do I actually own the website, code, and domain?",
+    answer:
+      "100%. Everything is deployed under accounts you control, with full code ownership and a 1-hour walkthrough so you are never locked into us.",
+  },
+  {
+    question: "How long does a typical project take?",
+    answer:
+      "Foundation launches ship in 2–3 weeks; custom dashboards, catalogs, and multi-system builds take 3–8 weeks depending on scope.",
+  },
+  {
+    question:
+      "Can TurningPebble handle branding and packaging alongside the website?",
+    answer:
+      "Yes—our crew includes dedicated brand and graphic design alongside full-stack engineering so your site, identity, and packaging match from day one.",
+  },
+  {
+    question: "What happens after launch if I need updates?",
+    answer:
+      "You get a clean handover and—for custom systems—your own admin panel for day-to-day edits. For future features, you can book ad-hoc sprints anytime.",
+  },
+];
