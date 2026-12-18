@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Mail } from "lucide-react";
 import { STUDIO_CONTACT } from "@/data/studioData";
@@ -53,6 +53,16 @@ export default function StartProjectPage() {
   const [name, setName] = useState("");
   const [business, setBusiness] = useState("");
   const [contact, setContact] = useState("");
+  const [emailNotice, setEmailNotice] = useState(false);
+  const noticeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current !== null) {
+        window.clearTimeout(noticeTimerRef.current);
+      }
+    };
+  }, []);
 
   const goStep = (next: 1 | 2 | 3) => {
     setDirection(next > step ? 1 : -1);
@@ -62,9 +72,9 @@ export default function StartProjectPage() {
   const briefBody = [
     "Hi TurningPebble! I'd like to start a project.",
     `• Service: ${making}`,
-    `• Stage: ${startingPoint}`,
+    `• Plan / Stage: ${startingPoint}`,
     `• Name: ${name.trim() || "Not provided"}`,
-    `• Business: ${business.trim() || "Not provided"}`,
+    `• Brand / Business: ${business.trim() || "Not provided"}`,
     `• Contact: ${contact.trim() || "Not provided"}`,
   ].join("\n");
 
@@ -72,10 +82,40 @@ export default function StartProjectPage() {
     briefBody
   )}`;
 
-  const emailSubject = `Project Brief — ${business.trim() || making}`;
-  const emailHref = `mailto:${STUDIO_CONTACT.email}?subject=${encodeURIComponent(
-    emailSubject
-  )}&body=${encodeURIComponent(briefBody)}`;
+  const emailSubject = business.trim()
+    ? `Project Brief: ${making} — ${business.trim()}`
+    : `Project Brief: ${making}`;
+  const encodedSubject = encodeURIComponent(emailSubject);
+  const encodedBody = encodeURIComponent(briefBody);
+  const mailtoUrl = `mailto:${STUDIO_CONTACT.email}?subject=${encodedSubject}&body=${encodedBody}`;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    STUDIO_CONTACT.email
+  )}&su=${encodedSubject}&body=${encodedBody}`;
+
+  const handleSendEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(briefBody);
+      }
+    } catch {
+      // Clipboard may be blocked in restricted contexts; continue opening email
+    }
+
+    setEmailNotice(true);
+    if (noticeTimerRef.current !== null) {
+      window.clearTimeout(noticeTimerRef.current);
+    }
+    noticeTimerRef.current = window.setTimeout(() => {
+      setEmailNotice(false);
+    }, 8000);
+
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = mailtoUrl;
+    } else {
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
+  };
 
   const progressPct = step === 1 ? "33.33%" : step === 2 ? "66.66%" : "100%";
 
@@ -346,17 +386,39 @@ export default function StartProjectPage() {
                 </a>
               </Magnetic>
 
-              <a
-                href={emailHref}
+              <button
+                type="button"
+                onClick={handleSendEmail}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F2EDE4]/25 bg-[#1C1B19] px-7 py-4 font-display text-sm font-bold text-[#F2EDE4] transition-colors hover:border-[#F2EDE4]"
               >
                 <Mail className="h-4 w-4" />
                 <span>Send Brief via Email</span>
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
+              </button>
             </div>
           )}
         </div>
+
+        <AnimatePresence>
+          {emailNotice && step === 3 && (
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.25 }}
+              className="mt-4 text-right font-mono text-xs text-[#8F8A82]"
+            >
+              Opening email — brief also copied to clipboard. Or email{" "}
+              <a
+                href={mailtoUrl}
+                className="text-[#F2EDE4] underline decoration-[#F2EDE4]/30 underline-offset-4 hover:text-[#E8451E] hover:decoration-[#E8451E]"
+              >
+                {STUDIO_CONTACT.email}
+              </a>{" "}
+              directly.
+            </motion.p>
+          )}
+        </AnimatePresence>
 
         {/* Direct Skip Strip */}
         <div className="mt-16 border-t border-[#F2EDE4]/12 pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
