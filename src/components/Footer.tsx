@@ -18,7 +18,10 @@ export default function Footer() {
     <footer className="border-t border-[#F2EDE4]/10 bg-[#0E0E0D] text-[#F2EDE4] pt-14 pb-10 md:pt-20 md:pb-14 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Oversized Interactive Headline Linking to /start */}
-        <Link href="/start" className="group block pb-10 md:pb-14 transition-colors">
+        <Link
+          href="/start"
+          className="group block pb-10 md:pb-14 transition-colors"
+        >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.94] tracking-[-0.04em] text-[#F2EDE4] transition-transform duration-300 ease-out group-hover:translate-x-2">
               Have an idea?{" "}
@@ -80,10 +83,10 @@ export default function Footer() {
             </p>
             <div className="mt-4 flex flex-col gap-2.5">
               <a
-                href="mailto:hello@turningpebble.online"
+                href="mailto:turningpebble@gmail.com"
                 className="w-fit font-mono text-sm text-[#F2EDE4]/90 transition-colors hover:text-[#E8451E]"
               >
-                hello@turningpebble.online
+                turningpebble@gmail.com
               </a>
               <a
                 href={`https://wa.me/${STUDIO_CONTACT.whatsappRaw}`}
@@ -104,7 +107,10 @@ export default function Footer() {
         <div className="border-t border-[#F2EDE4]/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-[#F2EDE4]/45">
           <p className="font-mono">© 2026 TurningPebble Studio</p>
           <div className="inline-flex items-center gap-2 font-mono">
-            <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden="true" />
+            <span
+              className="h-2 w-2 rounded-full bg-[#10B981]"
+              aria-hidden="true"
+            />
             <span>Accepting new projects</span>
           </div>
         </div>
