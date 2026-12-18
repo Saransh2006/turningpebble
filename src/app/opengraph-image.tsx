@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+export const dynamic = "force-static";
 
 export const alt =
   "TurningPebble Studio — Web systems you own. Brands built to last.";
