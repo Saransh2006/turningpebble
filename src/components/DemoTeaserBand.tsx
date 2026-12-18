@@ -14,9 +14,9 @@ export default function DemoTeaserBand() {
   const activePrice = flashSale ? Math.round(BASE_PRICE * 0.85) : BASE_PRICE;
 
   return (
-    <section className="bg-[#121211] py-12 sm:py-16">
+    <section className="bg-[#121211] py-10 md:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <div className="rounded-3xl bg-[#EAE4D7] px-6 py-14 sm:px-12 text-[#121211] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div className="rounded-3xl bg-[#EAE4D7] px-6 py-10 md:py-14 sm:px-12 text-[#121211] flex flex-col lg:flex-row lg:items-center justify-between gap-6 md:gap-8">
           {/* Left Copy */}
           <div className="max-w-xl">
             <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#121211]/65">

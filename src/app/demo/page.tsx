@@ -8,15 +8,15 @@ import { DrawHairline, Magnetic, MaskedReveal } from "@/components/MotionKit";
 
 export default function DemoPage() {
   return (
-    <main className="bg-[#121211] pt-32 pb-28 text-[#F2EDE4]">
+    <main className="bg-[#121211] pt-16 pb-12 md:pt-32 md:pb-28 text-[#F2EDE4]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Header */}
-        <div className="pb-12">
+        <div className="pb-8 md:pb-12">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#8F8A82]">
             01 / ZERO-CODE DEMO
           </span>
 
-          <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6 md:gap-8">
             <MaskedReveal immediate>
               <h1 className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold leading-[0.92] tracking-[-0.04em] text-[#F2EDE4]">
                 Try the controls.{" "}
@@ -38,7 +38,7 @@ export default function DemoPage() {
           </div>
         </div>
 
-        <DrawHairline className="mb-12 bg-[#F2EDE4]/12" />
+        <DrawHairline className="mb-8 md:mb-12 bg-[#F2EDE4]/12" />
 
         {/* Full Interactive Sandbox */}
         <LiveSandbox />

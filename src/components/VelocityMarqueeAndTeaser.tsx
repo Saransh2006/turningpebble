@@ -30,7 +30,7 @@ export default function VelocityMarqueeAndTeaser() {
       <DrawHairline className="bg-[#F2EDE4]/12" />
 
       {/* Dual-Row Scroll-Reactive Velocity Marquee */}
-      <div className="py-10 sm:py-14 space-y-4">
+      <div className="py-8 md:py-14 space-y-3 md:space-y-4">
         <motion.div
           style={{ x: xRowOne }}
           className="flex items-center whitespace-nowrap will-change-transform"
@@ -75,7 +75,7 @@ export default function VelocityMarqueeAndTeaser() {
       <DrawHairline className="bg-[#F2EDE4]/12" />
 
       {/* Clean 1-Row Editorial Crew Teaser */}
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-20 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F2EDE4]">
             Want to see the specialists behind TurningPebble?

@@ -159,7 +159,7 @@ export default function HomeHero() {
   };
 
   return (
-    <section className="relative flex min-h-[calc(100vh-72px)] items-center overflow-hidden bg-[#121211] py-8 lg:py-10 text-[#F2EDE4]">
+    <section className="relative flex min-h-0 lg:min-h-[calc(100vh-72px)] lg:items-center overflow-hidden bg-[#121211] pt-6 pb-10 md:pt-10 md:pb-12 lg:py-10 text-[#F2EDE4]">
       {/* Ultra-subtle ambient background glow shifting tint softly with active project */}
       <motion.div
         aria-hidden="true"
@@ -307,7 +307,7 @@ export default function HomeHero() {
               ref={stageRef}
               onMouseMove={handleStageMove}
               onMouseLeave={handleStageLeave}
-              className="relative h-[55vh] min-h-[430px] lg:h-[76vh] w-full overflow-hidden rounded-2xl bg-[#1C1B19]"
+              className="relative h-[320px] sm:h-[420px] lg:h-[76vh] w-full overflow-hidden rounded-2xl bg-[#1C1B19]"
             >
               <AnimatePresence mode="sync">
                 <motion.div

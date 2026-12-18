@@ -32,10 +32,10 @@ export default function CrewPage() {
   const [hoveredMember, setHoveredMember] = useState<number | null>(null);
 
   return (
-    <main className="bg-[#121211] pt-32 pb-28 text-[#F2EDE4]">
+    <main className="bg-[#121211] pt-16 pb-12 md:pt-32 md:pb-28 text-[#F2EDE4]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Hero */}
-        <div className="pb-14">
+        <div className="pb-8 md:pb-14">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#8F8A82]">
             01 / THE CREW &amp; ETHOS
           </span>
@@ -75,7 +75,7 @@ export default function CrewPage() {
                 onClick={() =>
                   setHoveredMember((prev) => (prev === idx ? null : idx))
                 }
-                className="relative overflow-hidden py-9 sm:py-12 px-2 sm:px-6 cursor-pointer"
+                className="relative overflow-hidden py-6 md:py-12 px-2 sm:px-6 cursor-pointer"
               >
                 {/* Smooth Color Reveal Sweep */}
                 <div
@@ -144,8 +144,8 @@ export default function CrewPage() {
         </section>
 
         {/* How We Work — Interactive Horizontal Phase Rail */}
-        <section className="mt-24 sm:mt-32">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10">
+        <section className="mt-14 md:mt-32">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 md:gap-8 pb-6 md:pb-10">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#E8451E]">
                 02 / HOW WE WORK
@@ -178,7 +178,7 @@ export default function CrewPage() {
               <motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full origin-left bg-[#E8451E]"
               />
@@ -190,13 +190,13 @@ export default function CrewPage() {
                   key={phase.number}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
+                  viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
                   transition={{
                     duration: 0.5,
                     delay: idx * 0.1,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0"
+                  className="py-6 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0"
                 >
                   <div className="flex items-center gap-3">
                     <span className="h-2 w-2 rounded-full bg-[#E8451E]" />

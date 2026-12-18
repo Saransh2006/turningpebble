@@ -15,12 +15,12 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#F2EDE4]/10 bg-[#0E0E0D] text-[#F2EDE4] pt-20 pb-10 overflow-hidden">
+    <footer className="border-t border-[#F2EDE4]/10 bg-[#0E0E0D] text-[#F2EDE4] pt-14 pb-10 md:pt-20 md:pb-12 overflow-hidden">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Oversized Interactive Headline Linking to /start */}
         <Link
           href="/start"
-          className="group block border-b border-[#F2EDE4]/12 pb-14 transition-colors"
+          className="group block border-b border-[#F2EDE4]/12 pb-10 md:pb-14 transition-colors"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.94] tracking-[-0.04em] text-[#F2EDE4] transition-transform duration-300 ease-out group-hover:translate-x-2">
@@ -36,7 +36,7 @@ export default function Footer() {
         </Link>
 
         {/* Oversized Inverted Signature Stacked Logo Lockup */}
-        <div className="border-b border-[#F2EDE4]/12 py-12 sm:py-16">
+        <div className="border-b border-[#F2EDE4]/12 py-8 md:py-16">
           <Image
             src="/turningpebble-logo.png"
             alt="TurningPebble Studio"

@@ -15,12 +15,12 @@ export default function HoverSweepCapabilities() {
   const rows = CAPABILITIES_DATA[activeTab];
 
   return (
-    <section className="bg-[#121211] py-24 sm:py-32">
+    <section className="bg-[#121211] py-12 md:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <DrawHairline className="mb-12 bg-[#F2EDE4]/12" />
+        <DrawHairline className="mb-8 md:mb-12 bg-[#F2EDE4]/12" />
 
         {/* Header + layoutId Switcher */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 pb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 md:gap-8 pb-8 md:pb-12">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#8F8A82]">
               02 / WHAT WE DO
@@ -93,7 +93,7 @@ export default function HoverSweepCapabilities() {
                   onClick={() =>
                     setHoveredIdx((prev) => (prev === idx ? null : idx))
                   }
-                  className="group relative overflow-hidden py-8 md:py-10 px-2 sm:px-6 cursor-pointer"
+                  className="group relative overflow-hidden py-6 md:py-10 px-2 sm:px-6 cursor-pointer"
                 >
                   {/* Bottom-to-Top Color Sweep Fill */}
                   <div

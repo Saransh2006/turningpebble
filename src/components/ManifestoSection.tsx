@@ -58,7 +58,7 @@ export default function ManifestoSection() {
   return (
     <section
       ref={containerRef}
-      className="border-t border-[#F2EDE4]/10 bg-[#121211] py-28 sm:py-36 text-[#F2EDE4]"
+      className="border-t border-[#F2EDE4]/10 bg-[#121211] py-14 md:py-28 lg:py-36 text-[#F2EDE4]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <p className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-[-0.03em]">

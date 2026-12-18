@@ -140,12 +140,12 @@ export default function StickyStackingWork() {
   });
 
   return (
-    <section className="bg-[#121211] py-20 sm:py-28">
+    <section className="bg-[#121211] py-12 md:py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <DrawHairline className="mb-12 bg-[#F2EDE4]/12" />
+        <DrawHairline className="mb-8 md:mb-12 bg-[#F2EDE4]/12" />
 
         {/* Editorial Header Row */}
-        <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-8 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#8F8A82]">
               01 / SELECTED WORK
