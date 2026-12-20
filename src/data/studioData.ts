@@ -380,7 +380,7 @@ export const STUDIO_FAQS: StudioFaq[] = [
   {
     question: "How does your pricing and payment schedule work?",
     answer:
-      "Foundation Launch starts at ₹9,999 for static web builds, while custom systems with databases, dashboards, or packaging are quoted transparently upfront. Projects run on a 50% kickoff deposit and milestone handover—zero hidden retainers, with domain renewals or third-party subscriptions billed directly at actuals.",
+      "Foundation Launch starts at ₹8,999 for static web builds, while custom systems with databases, dashboards, or packaging are quoted transparently upfront. Projects run on a 50% kickoff deposit and milestone handover—zero hidden retainers, with domain renewals or third-party subscriptions billed directly at actuals.",
   },
   {
     question: "What is the Low-Risk Phase 1 Pilot?",
